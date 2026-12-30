@@ -211,7 +211,12 @@ function runSharedClient({
       }),
     }),
   });
-  assert.equal(loonRes.requests[0].timeout, 15000);
+  assert.equal(loonRes.requests[0].timeout, 7500);
+  assert.equal(loonRes.requests[0].method, "GET");
+  assert.match(loonRes.requests[0].url, /\/pgnfw_loon1$/);
+  assert.equal(Object.hasOwn(loonRes.requests[0], "body"), false);
+  assert.equal(loonRes.requests.length, 1);
+  assert.equal(loonRes.notifications.length, 0);
 }
 
 // 2. 测试瞬时裸 400 "Error" 重试自愈、规范 JSON 400 确定性报错（不再出现 0/undefined）与畸形 % 参数容错
